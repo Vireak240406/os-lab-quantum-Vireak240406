@@ -1,0 +1,11 @@
+Run 1: 66
+Run 2: 68
+Run 3: 68
+Run 4: 82
+Run 5: 72
+Explanation:
+Each run produces a different result because multiple bots read inventory.txt
+at the same time before any of them write back the updated value. This is a
+TOC-TOU (Time-of-Check to Time-of-Use) race condition — the OS scheduler
+runs processes in a different order each time, so the final inventory
+number is unpredictable and never reaches 0.
